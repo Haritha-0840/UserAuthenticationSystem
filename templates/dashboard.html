@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>User Dashboard</h1>
+
+    <h3>Welcome, {{ username }}!</h3>
+
+    <div style="margin-bottom:20px;">
+
+        <a href="/logout">
+            <button class="delete-btn">Logout</button>
+        </a>
+
+    </div>
+
+    <h2>Registered Users</h2>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Action</th>
+        </tr>
+
+        {% for user in users %}
+
+        <tr>
+
+            <td>{{ user[0] }}</td>
+            <td>{{ user[1] }}</td>
+            <td>{{ user[2] }}</td>
+            <td>{{ user[3] }}</td>
+
+            <td>
+
+                <a href="/edit/{{ user[0] }}">
+                    <button class="edit-btn">
+                        Edit
+                    </button>
+                </a>
+
+                <a href="/delete/{{ user[0] }}">
+                    <button class="delete-btn">
+                        Delete
+                    </button>
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>
